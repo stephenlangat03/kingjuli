@@ -1,12 +1,28 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "", {
-  apiVersion: "2026-02-25.clover" as const,
-});
+// Initialize Stripe - return error if no secret key is configured
+const getStripe = () => {
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (!secretKey) {
+    throw new Error("STRIPE_SECRET_KEY is not configured");
+  }
+  return new Stripe(secretKey, {
+    apiVersion: "2026-02-25.clover" as const,
+  });
+};
 
 export async function POST(request: Request) {
   try {
+    // Check if Stripe is configured first
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return NextResponse.json(
+        { error: "Payment processing is not configured. Please set STRIPE_SECRET_KEY environment variable." },
+        { status: 503 }
+      );
+    }
+
+    const stripe = getStripe();
     const body = await request.json();
     const { items, customerEmail, shippingAddress } = body;
 
@@ -73,8 +89,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ sessionId: session.id, url: session.url });
   } catch (error) {
     console.error("Stripe checkout error:", error);
+    
+    // Provide more informative error messages
+    if (error instanceof Error) {
+      if (error.message.includes("STRIPE_SECRET_KEY")) {
+        return NextResponse.json(
+          { error: "Payment processing is not configured. Please contact the store administrator." },
+          { status: 503 }
+        );
+      }
+      return NextResponse.json(
+        { error: error.message || "Failed to create checkout session" },
+        { status: 500 }
+      );
+    }
+    
     return NextResponse.json(
-      { error: "Failed to create checkout session" },
+      { error: "An unexpected error occurred" },
       { status: 500 }
     );
   }
