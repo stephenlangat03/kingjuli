@@ -50,6 +50,8 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | `src/types/index.ts` | TypeScript types | ✅ Complete |
 | `src/app/api/checkout/route.ts` | Stripe checkout API | ✅ Complete |
 | `src/app/checkout/success/page.tsx` | Payment success page | ✅ Complete |
+| `server.js` | Custom Node.js server for cPanel | ✅ Complete |
+| `DEPLOYMENT.md` | cPanel deployment guide | ✅ Complete |
 
 ## Key Features
 
@@ -95,3 +97,4 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | 2026-03-04 | Converted to global e-commerce with USD currency |
 | 2026-03-04 | Added Stripe payment integration for checkout |
 | 2026-03-04 | Fixed JSON parsing error when Stripe not configured |
+| 2026-03-04 | Added cPanel deployment configuration |
