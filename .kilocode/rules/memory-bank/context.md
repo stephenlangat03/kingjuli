@@ -94,3 +94,4 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | 2026-03-04 | Rebranded to KingJulied with purple/gold color scheme |
 | 2026-03-04 | Converted to global e-commerce with USD currency |
 | 2026-03-04 | Added Stripe payment integration for checkout |
+| 2026-03-04 | Fixed JSON parsing error when Stripe not configured |
