@@ -1,11 +1,11 @@
 {
-  "name": "nextjs-template",
-  "version": "0.1.0",
+  "name": "kingjulied-ecommerce",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "NODE_ENV=production node server.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
