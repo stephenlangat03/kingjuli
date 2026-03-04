@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "KingJulied - Online Shopping in Kenya",
-  description: "Shop online for electronics, fashion, home & garden, sports, beauty and more. Fast delivery across Kenya.",
+  title: "KingJulied - Global E-commerce",
+  description: "Shop online for electronics, fashion, home & garden, sports, beauty and more. Worldwide shipping available.",
 };
 
 export default function RootLayout({

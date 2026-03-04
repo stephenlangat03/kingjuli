@@ -21,14 +21,14 @@ export default function CheckoutPage() {
   });
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-KE", {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "KES",
-      minimumFractionDigits: 0,
+      currency: "USD",
+      minimumFractionDigits: 2,
     }).format(price);
   };
 
-  const shippingCost = totalPrice >= 5000 ? 0 : 500;
+  const shippingCost = totalPrice >= 50 ? 0 : 9.99;
   const total = totalPrice + shippingCost;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -151,7 +151,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium mb-1">City/Town *</label>
+                    <label className="block text-sm font-medium mb-1">City *</label>
                     <input
                       type="text"
                       name="city"
@@ -162,22 +162,47 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium mb-1">County *</label>
-                    <select
+                    <label className="block text-sm font-medium mb-1">State/Province *</label>
+                    <input
+                      type="text"
                       name="county"
                       value={formData.county}
                       onChange={handleInputChange}
                       required
+                      placeholder="State or Province"
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    />
+                  </div>
+                </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Country *</label>
+                    <select
+                      name="country"
+                      required
                       className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
                     >
-                      <option value="">Select County</option>
-                      <option value="nairobi">Nairobi</option>
-                      <option value="mombasa">Mombasa</option>
-                      <option value="kisumu">Kisumu</option>
-                      <option value="nakuru">Nakuru</option>
-                      <option value="eldoret">Eldoret</option>
-                      <option value="other">Other</option>
+                      <option value="">Select Country</option>
+                      <option value="US">United States</option>
+                      <option value="UK">United Kingdom</option>
+                      <option value="CA">Canada</option>
+                      <option value="AU">Australia</option>
+                      <option value="DE">Germany</option>
+                      <option value="FR">France</option>
+                      <option value="KE">Kenya</option>
+                      <option value="NG">Nigeria</option>
+                      <option value="ZA">South Africa</option>
+                      <option value="OTHER">Other</option>
                     </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-1">Postal Code</label>
+                    <input
+                      type="text"
+                      name="postalCode"
+                      placeholder="ZIP/Postal Code"
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600"
+                    />
                   </div>
                 </div>
               </div>
@@ -191,20 +216,6 @@ export default function CheckoutPage() {
                   <input
                     type="radio"
                     name="paymentMethod"
-                    value="mpesa"
-                    checked={formData.paymentMethod === "mpesa"}
-                    onChange={handleInputChange}
-                    className="text-purple-600"
-                  />
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">📱</span>
-                    <span className="font-medium">M-Pesa</span>
-                  </div>
-                </label>
-                <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
                     value="card"
                     checked={formData.paymentMethod === "card"}
                     onChange={handleInputChange}
@@ -212,7 +223,21 @@ export default function CheckoutPage() {
                   />
                   <div className="flex items-center gap-2">
                     <span className="text-xl">💳</span>
-                    <span className="font-medium">Visa / Mastercard</span>
+                    <span className="font-medium">Credit/Debit Card</span>
+                  </div>
+                </label>
+                <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="paypal"
+                    checked={formData.paymentMethod === "paypal"}
+                    onChange={handleInputChange}
+                    className="text-purple-600"
+                  />
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">🅿️</span>
+                    <span className="font-medium">PayPal</span>
                   </div>
                 </label>
                 <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
@@ -280,7 +305,7 @@ export default function CheckoutPage() {
                 <span>{shippingCost === 0 ? "Free" : formatPrice(shippingCost)}</span>
               </div>
               {shippingCost > 0 && (
-                <p className="text-xs text-green-600">Free delivery on orders above KSh 5,000</p>
+                <p className="text-xs text-green-600">Free shipping on orders above $50</p>
               )}
               <div className="flex justify-between font-semibold text-lg pt-2 border-t">
                 <span>Total</span>

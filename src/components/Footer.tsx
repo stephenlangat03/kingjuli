@@ -15,7 +15,7 @@ export default function Footer() {
               <span className="text-xl font-bold text-white">KingJulied</span>
             </div>
             <p className="text-sm mb-4">
-              Your trusted online shopping destination in Kenya. Quality products, great prices, fast delivery.
+              Your trusted global online shopping destination. Quality products, great prices, worldwide shipping.
             </p>
             <div className="flex gap-4">
               <a href="#" className="hover:text-purple-400">
@@ -64,10 +64,10 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-semibold mb-4">Payment Methods</h3>
             <ul className="space-y-2 text-sm">
-              <li>M-Pesa</li>
               <li>Visa</li>
               <li>Mastercard</li>
-              <li>Pay on Delivery</li>
+              <li>PayPal</li>
+              <li>Apple Pay</li>
             </ul>
           </div>
 
@@ -98,8 +98,8 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-sm">
             <p>© 2024 KingJulied. All rights reserved.</p>
             <div className="flex items-center gap-4">
-              <span>🇰🇪 Kenya</span>
-              <span>Delivery in: Nairobi, Mombasa, Kisumu</span>
+              <span>🌍 Worldwide</span>
+              <span>Free International Shipping</span>
             </div>
           </div>
         </div>

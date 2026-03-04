@@ -15,10 +15,10 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="flex-1 text-center md:text-left">
               <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                Shop Online in Kenya
+                Shop Online Worldwide
               </h1>
               <p className="text-lg md:text-xl mb-6 opacity-90">
-                Millions of products at your fingertips. Fast delivery across Kenya.
+                Millions of products at your fingertips. Fast international shipping.
               </p>
               <div className="flex flex-wrap gap-4 justify-center md:justify-start">
                 <Link
@@ -119,7 +119,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-6 text-white">
               <h3 className="text-xl font-bold mb-2">Free Shipping</h3>
-              <p className="opacity-90 mb-4">On orders above KSh 5,000</p>
+              <p className="opacity-90 mb-4">On orders above $50</p>
               <Link
                 href="/products"
                 className="inline-block bg-white text-blue-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100"
@@ -128,8 +128,8 @@ export default function Home() {
               </Link>
             </div>
             <div className="bg-gradient-to-r from-green-600 to-green-700 rounded-xl p-6 text-white">
-              <h3 className="text-xl font-bold mb-2">Pay on Delivery</h3>
-              <p className="opacity-90 mb-4">Cash or M-Pesa on delivery</p>
+              <h3 className="text-xl font-bold mb-2">Secure Payment</h3>
+              <p className="opacity-90 mb-4">Multiple payment options available</p>
               <Link
                 href="/products"
                 className="inline-block bg-white text-green-600 px-4 py-2 rounded-lg font-medium hover:bg-gray-100"
@@ -193,7 +193,7 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="font-semibold mb-1">Free Delivery</h3>
-              <p className="text-sm text-gray-600">On orders above KSh 5,000</p>
+              <p className="text-sm text-gray-600">On orders above $50</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -201,8 +201,8 @@ export default function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="font-semibold mb-1">Pay on Delivery</h3>
-              <p className="text-sm text-gray-600">Cash or M-Pesa</p>
+              <h3 className="font-semibold mb-1">Secure Payments</h3>
+              <p className="text-sm text-gray-600">Multiple options</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
