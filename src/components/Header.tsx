@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
-import { categories } from "@/data/products";
+import { categories } from "@/lib/admin-data";
 
 export default function Header() {
   const { totalItems, setIsCartOpen } = useCart();

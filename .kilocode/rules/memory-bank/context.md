@@ -32,6 +32,14 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
   - Added success page for after payment completion
   - Supports Credit/Debit Card, PayPal, and Cash on Delivery
   - Added error handling and loading states
+- [x] Added admin panel for product management
+  - Created admin layout with navigation
+  - Added dashboard with quick stats and actions
+  - Created product listing with search, filter, and delete
+  - Added product form for creating new products
+  - Added edit form for updating existing products
+  - Created image upload API (saves to /public/uploads)
+  - Products now fetched dynamically from API
 
 ## Current Structure
 
@@ -52,6 +60,15 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | `src/app/checkout/success/page.tsx` | Payment success page | ✅ Complete |
 | `server.js` | Custom Node.js server for cPanel | ✅ Complete |
 | `DEPLOYMENT.md` | cPanel deployment guide | ✅ Complete |
+| `src/app/admin/` | Admin panel layout | ✅ Complete |
+| `src/app/admin/page.tsx` | Admin dashboard | ✅ Complete |
+| `src/app/admin/products/page.tsx` | Product management | ✅ Complete |
+| `src/app/admin/products/new/page.tsx` | Add new product | ✅ Complete |
+| `src/app/admin/products/[id]/edit/page.tsx` | Edit product | ✅ Complete |
+| `src/app/api/admin/products/route.ts` | Products API | ✅ Complete |
+| `src/app/api/admin/products/[id]/route.ts` | Single product API | ✅ Complete |
+| `src/app/api/admin/upload/route.ts` | Image upload API | ✅ Complete |
+| `src/lib/admin-data.ts` | In-memory product store | ✅ Complete |
 
 ## Key Features
 
@@ -77,6 +94,10 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | `/products` | Product listing with filters |
 | `/product/[id]` | Product detail page |
 | `/checkout` | Checkout form |
+| `/admin` | Admin dashboard |
+| `/admin/products` | Manage products |
+| `/admin/products/new` | Add new product |
+| `/admin/products/[id]/edit` | Edit product |
 
 ## Tech Stack
 
@@ -98,3 +119,4 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | 2026-03-04 | Added Stripe payment integration for checkout |
 | 2026-03-04 | Fixed JSON parsing error when Stripe not configured |
 | 2026-03-04 | Added cPanel deployment configuration |
+| 2026-03-04 | Added full admin panel with CRUD operations and image upload |
