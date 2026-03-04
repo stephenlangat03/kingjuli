@@ -25,6 +25,13 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
   - Added country selector in checkout
   - Updated payment methods (Visa, Mastercard, PayPal, Apple Pay)
   - Removed Kenya-specific references
+- [x] Added Stripe payment integration for checkout
+  - Installed @stripe/stripe-js and stripe packages
+  - Created API route /api/checkout for Stripe checkout sessions
+  - Updated checkout page with Stripe integration
+  - Added success page for after payment completion
+  - Supports Credit/Debit Card, PayPal, and Cash on Delivery
+  - Added error handling and loading states
 
 ## Current Structure
 
@@ -41,6 +48,8 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | `src/context/CartContext.tsx` | Cart state management | ✅ Complete |
 | `src/data/products.ts` | Product and category data | ✅ Complete |
 | `src/types/index.ts` | TypeScript types | ✅ Complete |
+| `src/app/api/checkout/route.ts` | Stripe checkout API | ✅ Complete |
+| `src/app/checkout/success/page.tsx` | Payment success page | ✅ Complete |
 
 ## Key Features
 
@@ -48,7 +57,8 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 2. **Products Page**: Filter by category/price, sort by various options, search functionality
 3. **Product Details**: Image gallery, ratings, pricing, add to cart, related products
 4. **Shopping Cart**: Slide-out drawer, quantity adjustment, persistent storage
-5. **Checkout**: Customer info form, address, country selector, payment method selection (Card, PayPal, COD)
+5. **Checkout**: Customer info form, address, country selector, payment method selection (Card, PayPal, COD), Stripe integration
+6. **Payment**: Secure checkout via Stripe with credit/debit cards, PayPal, and Cash on Delivery
 
 ## Design System
 
@@ -83,3 +93,4 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | 2024 | Built full e-commerce platform with all core features |
 | 2026-03-04 | Rebranded to KingJulied with purple/gold color scheme |
 | 2026-03-04 | Converted to global e-commerce with USD currency |
+| 2026-03-04 | Added Stripe payment integration for checkout |
