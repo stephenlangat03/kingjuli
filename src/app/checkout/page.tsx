@@ -8,7 +8,9 @@ import { useCart } from "@/context/CartContext";
 export default function CheckoutPage() {
   const { items, totalPrice, totalItems, clearCart } = useCart();
   const [orderPlaced, setOrderPlaced] = useState(false);
-  const [orderReference] = useState(() => `KM${Date.now()}`);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [orderReference] = useState(() => `KJ${Date.now()}`);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -17,7 +19,9 @@ export default function CheckoutPage() {
     address: "",
     city: "",
     county: "",
-    paymentMethod: "mpesa",
+    country: "US",
+    postalCode: "",
+    paymentMethod: "card",
   });
 
   const formatPrice = (price: number) => {
@@ -35,11 +39,62 @@ export default function CheckoutPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate order placement
-    setOrderPlaced(true);
-    clearCart();
+    setIsProcessing(true);
+    setError(null);
+
+    try {
+      if (formData.paymentMethod === "card" || formData.paymentMethod === "paypal") {
+        // Create Stripe checkout session
+        const response = await fetch("/api/checkout", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            items: items.map((item) => ({
+              id: item.id,
+              name: item.name,
+              price: item.price,
+              quantity: item.quantity,
+              image: item.image,
+            })),
+            customerEmail: formData.email,
+            shippingAddress: {
+              firstName: formData.firstName,
+              lastName: formData.lastName,
+              address: formData.address,
+              city: formData.city,
+              state: formData.county,
+              country: formData.country,
+              postalCode: formData.postalCode,
+              phone: formData.phone,
+            },
+          }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Failed to create checkout session");
+        }
+
+        // Redirect to Stripe checkout
+        if (data.url) {
+          window.location.href = data.url;
+        }
+      } else {
+        // Cash on Delivery - just place order directly
+        setOrderPlaced(true);
+        clearCart();
+      }
+    } catch (err) {
+      console.error("Checkout error:", err);
+      setError(err instanceof Error ? err.message : "An error occurred during checkout");
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   if (items.length === 0 && !orderPlaced) {
@@ -257,11 +312,29 @@ export default function CheckoutPage() {
               </div>
             </div>
 
+            {/* Error Message */}
+            {error && (
+              <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                {error}
+              </div>
+            )}
+
             <button
               type="submit"
-              className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-lg transition-colors"
+              disabled={isProcessing}
+              className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-purple-400 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
             >
-              Place Order - {formatPrice(total)}
+              {isProcessing ? (
+                <>
+                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  Processing...
+                </>
+              ) : (
+                `Place Order - ${formatPrice(total)}`
+              )}
             </button>
           </form>
         </div>
