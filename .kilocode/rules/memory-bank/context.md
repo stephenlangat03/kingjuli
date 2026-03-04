@@ -1,8 +1,8 @@
-# Active Context: KingJulied E-commerce Platform
+# Active Context: KingJulied Global E-commerce
 
 ## Current State
 
-**Project Status**: ✅ Live E-commerce Platform
+**Project Status**: ✅ Live Global E-commerce Platform
 
 A full-featured online e-commerce platform built with Next.js 16, React 19, TypeScript, and Tailwind CSS 4.
 
@@ -17,6 +17,14 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 - [x] Responsive header with search and category navigation
 - [x] Footer with links and social media
 - [x] Cart sidebar with quantity management
+- [x] Rebranded to KingJulied with purple/gold color scheme
+- [x] Converted from Kenya to global e-commerce
+  - Changed currency from KES to USD
+  - Updated product prices to USD
+  - Changed shipping threshold to $50
+  - Added country selector in checkout
+  - Updated payment methods (Visa, Mastercard, PayPal, Apple Pay)
+  - Removed Kenya-specific references
 
 ## Current Structure
 
@@ -40,14 +48,14 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 2. **Products Page**: Filter by category/price, sort by various options, search functionality
 3. **Product Details**: Image gallery, ratings, pricing, add to cart, related products
 4. **Shopping Cart**: Slide-out drawer, quantity adjustment, persistent storage
-5. **Checkout**: Customer info form, address, payment method selection (M-Pesa, Card, COD)
+5. **Checkout**: Customer info form, address, country selector, payment method selection (Card, PayPal, COD)
 
 ## Design System
 
 - **Primary Color**: Purple (#9333ea)
 - **Secondary Color**: Gold (#eab308)
-- **Currency**: KES (Kenyan Shilling)
-- **Free Delivery Threshold**: KSh 5,000
+- **Currency**: USD ($)
+- **Free Shipping Threshold**: $50
 
 ## Available Pages
 
@@ -74,3 +82,4 @@ A full-featured online e-commerce platform built with Next.js 16, React 19, Type
 | Initial | Template created with base setup |
 | 2024 | Built full e-commerce platform with all core features |
 | 2026-03-04 | Rebranded to KingJulied with purple/gold color scheme |
+| 2026-03-04 | Converted to global e-commerce with USD currency |
